@@ -11,7 +11,8 @@
 | `NewDocument()`                                                         | `IVisio.Document`        | Creates a new blank document.                                                        |
 | `NewDocumentFromTemplate(string template)`                              | `IVisio.Document`        | Creates a new document and docks the template's stencils.                            |
 | `NewDocument(Size size)`                                                | `IVisio.Document`        | Creates a blank document and resizes page 1 to `size`.                               |
-| `OpenDocument(string filename)`                                         | `IVisio.Document`        | Opens an existing `.vsd*` file; throws if the file does not exist.                   |
+| `OpenDocument(string filename)`                                         | `IVisio.Document`        | Opens an unsaved copy: a new drawing based on the file, which is never changed. Throws if the file does not exist. |
+| `OpenOriginalDocument(string filename)`                                 | `IVisio.Document`        | Opens the file itself, so saving changes it. Throws if the file does not exist. Unreleased: added after NuGet 5.0.0. |
 | `OpenStencilDocument(string name)`                                      | `IVisio.Document`        | Opens a stencil (read-only by default) and docks it.                                 |
 | `SaveDocument(TargetDocument)`                                          | `void`                   | Saves the resolved document under its current path.                                  |
 | `SaveDocumentAs(TargetDocument, string filename)`                       | `void`                   | Saves the resolved document to a new path.                                           |
@@ -40,7 +41,7 @@ using IVisio = Microsoft.Office.Interop.Visio;
 var blank = client.Document.NewDocument();
 var fromTemplate = client.Document.NewDocumentFromTemplate(@"C:\templates\flowchart.vstx");
 
-// Open an existing drawing
+// Open an unsaved copy of an existing drawing
 var existing = client.Document.OpenDocument(@"C:\drawings\plan.vsdx");
 
 // Save then close everything
