@@ -6,6 +6,15 @@ This page summarizes notable changes to the **VisioAutomation** documentation so
 
 [2026-05 doc updates](2026-05-doc-updates.md) - A major doc overhaul after years of inactivity
 
+## 2026-12: NuGet 5.1.0 release
+
+* Notes that said "unreleased" are now plain version statements:
+  * [Directed graph XML format](../../directed-graph-xml.md): connector masters for a document or a single connector, and more hyperlink attributes.
+  * [Data table model](../../models/data-table.md): `ColumnWidths` and `RowHeights`, and the argument checks.
+  * [client.Model](../../visio-scripting/model.md): connector styling carried by the document.
+  * [client.Document](../../visio-scripting/document.md): `OpenOriginalDocument`, and a correction that `OpenDocument` opens an unsaved copy.
+* Updated [Version compatibility](../../version-compatibility.md) for 5.1.0.
+
 ## 2026-11: NuGet 5.0.0 release
 
 NuGet 5.0.0 shipped, and the pages that described its changes as unreleased now state them as plain facts. The Box geometry, form page model and `client.Developer` pages are gone, because those APIs were removed. [client.Model](../../visio-scripting/model.md) lists the renamed draw methods (`DrawGridIntoPage`, `DrawDataTableModelIntoPage`, `DrawXmlModelIntoPage`, `DrawOrgChartDocument`) with the old names, and the [Data table model](../../models/data-table.md) page no longer describes the `DrawDataTable` method, which is now internal. Code samples that used the obsolete `.Value` member now use `Formula`. Every C# block in these docs is now compiled as part of the library's build, so a renamed or removed member in a sample fails the build. The [Version compatibility](../../version-compatibility.md) page has the new row.

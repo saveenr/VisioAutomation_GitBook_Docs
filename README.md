@@ -4,7 +4,7 @@
 
 **VisioAutomation** is a .NET library that simplifies automating **Microsoft Visio**.
 
-This documentation covers the **VisioAutomation2010** NuGet package, version **5.0.0**.
+This documentation covers the **VisioAutomation2010** NuGet package, version **5.1.0**.
 
 **VisioAutomation** helps you:
 

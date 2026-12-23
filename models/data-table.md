@@ -47,8 +47,8 @@ This puts four rectangles on the active page, each 1.5 inches wide and 0.5 inche
 | `CellSpacing` | `double` | Gap in inches between cells, applied both horizontally and vertically. |
 | `CellWidth` | `double` | Width in inches of every column that `ColumnWidths` does not size. Default `1.0`. Must be greater than zero. |
 | `CellHeight` | `double` | Height in inches of every row that `RowHeights` does not size. Default `1.0`. Must be greater than zero. |
-| `ColumnWidths` | `double[]` | Optional widths in inches, one per column from the left. Default `null`. Every entry used must be greater than zero. Unreleased: added after NuGet 5.0.0 ([#223](https://github.com/saveenr/VisioAutomation/issues/223)). |
-| `RowHeights` | `double[]` | Optional heights in inches, one per row from the top. Default `null`. Every entry used must be greater than zero. Unreleased: added after NuGet 5.0.0. |
+| `ColumnWidths` | `double[]` | Optional widths in inches, one per column from the left. Default `null`. Every entry used must be greater than zero. Added in NuGet 5.1.0 ([#223](https://github.com/saveenr/VisioAutomation/issues/223)). |
+| `RowHeights` | `double[]` | Optional heights in inches, one per row from the top. Default `null`. Every entry used must be greater than zero. Added in NuGet 5.1.0. |
 
 By default every column has the same width and every row the same height. See [Cell sizes](#cell-sizes) for sizing them individually.
 
@@ -70,13 +70,13 @@ From NuGet 3.2.0, `DrawDataTableModelIntoPage` draws on the `TargetPage` you pas
 * **No header row.** Column names are not drawn. To show headers, add them as the first data row.
 * **The page** is made a foreground page and resized to fit its contents afterwards. The whole draw is one undo step.
 
-A table with no rows throws `ArgumentOutOfRangeException`, and so does a cell size that is not greater than zero. A null model, or a model whose `DataTable` is null, throws `ArgumentNullException` (unreleased: added after NuGet 5.0.0; in 5.0.0 and earlier it fails with `NullReferenceException`).
+A table with no rows throws `ArgumentOutOfRangeException`, and so does a cell size that is not greater than zero. A null model, or a model whose `DataTable` is null, throws `ArgumentNullException` (in NuGet 5.0.0 and earlier it fails with `NullReferenceException`).
 
 ## Cell sizes
 
 Every cell is 1 x 1 inch unless you set a size. `CellWidth` and `CellHeight` apply to every column and row.
 
-To size columns and rows individually, set `ColumnWidths` and `RowHeights`, for example `model.ColumnWidths = new[] { 2.0, 1.5 };`. Unreleased: added after NuGet 5.0.0 ([#223](https://github.com/saveenr/VisioAutomation/issues/223)).
+To size columns and rows individually, set `ColumnWidths` and `RowHeights`, for example `model.ColumnWidths = new[] { 2.0, 1.5 };`. Added in NuGet 5.1.0 ([#223](https://github.com/saveenr/VisioAutomation/issues/223)).
 
 * A column or row past the end of its array uses `CellWidth` or `CellHeight`.
 * Extra entries, with no matching column or row, are ignored.
@@ -109,7 +109,7 @@ $model.CellSpacing = 0.1
 $model | Out-VisioApplication
 ```
 
-To size the columns individually, add this line before the last one. Unreleased: added after module 5.1.0.
+To size the columns individually, add this line before the last one. Added in module 5.2.0.
 
 ```powershell
 $model.ColumnWidths = 2, 1.5
