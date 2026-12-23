@@ -39,16 +39,18 @@ This puts four rectangles on the active page, each 1.5 inches wide and 0.5 inche
 
 ## The model
 
-`DataTableModel` has four properties:
+`DataTableModel` has these properties:
 
 | Property | Type | What it does |
 | --- | --- | --- |
 | `DataTable` | `System.Data.DataTable` | The data to draw. Must have at least one row. |
 | `CellSpacing` | `double` | Gap in inches between cells, applied both horizontally and vertically. |
-| `CellWidth` | `double` | Width in inches of every column. Default `1.0`. Must be greater than zero. |
-| `CellHeight` | `double` | Height in inches of every row. Default `1.0`. Must be greater than zero. |
+| `CellWidth` | `double` | Width in inches of every column that `ColumnWidths` does not size. Default `1.0`. Must be greater than zero. |
+| `CellHeight` | `double` | Height in inches of every row that `RowHeights` does not size. Default `1.0`. Must be greater than zero. |
+| `ColumnWidths` | `double[]` | Optional widths in inches, one per column from the left. Default `null`. Every entry used must be greater than zero. Added in NuGet 5.1.0 ([#223](https://github.com/saveenr/VisioAutomation/issues/223)). |
+| `RowHeights` | `double[]` | Optional heights in inches, one per row from the top. Default `null`. Every entry used must be greater than zero. Added in NuGet 5.1.0. |
 
-The model gives every column the same width and every row the same height. For different sizes per column or row, build a [`GridLayout`](layouts-grid.md) directly, whose `Columns[i].Width` and `Rows[i].Height` take effect per column and row.
+By default every column has the same width and every row the same height. See [Cell sizes](#cell-sizes) for sizing them individually.
 
 `CellWidth` and `CellHeight` take effect from NuGet 3.2.0 ([#206](https://github.com/saveenr/VisioAutomation/issues/206)). In 3.1.0 and earlier they have no effect: every cell is drawn 1 x 1 inch and only `CellSpacing` is honored.
 
@@ -68,11 +70,19 @@ From NuGet 3.2.0, `DrawDataTableModelIntoPage` draws on the `TargetPage` you pas
 * **No header row.** Column names are not drawn. To show headers, add them as the first data row.
 * **The page** is made a foreground page and resized to fit its contents afterwards. The whole draw is one undo step.
 
-A model whose `DataTable` is null throws `ArgumentNullException`, and a table with no rows throws `ArgumentOutOfRangeException`.
+A table with no rows throws `ArgumentOutOfRangeException`, and so does a cell size that is not greater than zero. A null model, or a model whose `DataTable` is null, throws `ArgumentNullException` (in NuGet 5.0.0 and earlier it fails with `NullReferenceException`).
 
 ## Cell sizes
 
-Every cell is 1 x 1 inch unless you set a size. `DataTableModel` applies `CellWidth` and `CellHeight` to every column and row. For per-column or per-row sizes, per-cell text formatting or other control, use `GridLayout` directly; see [Grid layout model](layouts-grid.md).
+Every cell is 1 x 1 inch unless you set a size. `CellWidth` and `CellHeight` apply to every column and row.
+
+To size columns and rows individually, set `ColumnWidths` and `RowHeights`, for example `model.ColumnWidths = new[] { 2.0, 1.5 };`. Added in NuGet 5.1.0 ([#223](https://github.com/saveenr/VisioAutomation/issues/223)).
+
+* A column or row past the end of its array uses `CellWidth` or `CellHeight`.
+* Extra entries, with no matching column or row, are ignored.
+* You can set one of the two and leave the other `null`.
+
+In NuGet 5.0.0 and earlier, use a [`GridLayout`](layouts-grid.md) for per-column and per-row sizes: its `Columns[i].Width` and `Rows[i].Height` take effect individually. `GridLayout` is also the way to get per-cell text formatting or other control.
 
 In NuGet 3.1.0 and earlier, sizes are not applied: every cell is 1 x 1 inch, `CellWidth` and `CellHeight` have no effect. To size columns and rows in those versions, use `GridLayout`, whose `Columns[i].Width` and `Rows[i].Height` do take effect.
 
@@ -97,6 +107,12 @@ $model.CellHeight = 0.5
 $model.CellSpacing = 0.1
 
 $model | Out-VisioApplication
+```
+
+To size the columns individually, add this line before the last one. Added in module 5.2.0.
+
+```powershell
+$model.ColumnWidths = 2, 1.5
 ```
 
 See the [Out-VisioApplication cmdlet page](https://saveenr.gitbook.io/visiopowershell/cmdlets/visioapplication/out-visioapplication) for the other model types it accepts.
