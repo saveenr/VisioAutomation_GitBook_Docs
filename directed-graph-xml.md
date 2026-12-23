@@ -45,10 +45,10 @@ An optional element, placed directly under `<directedgraph>` before the `<page>`
 | `template` | string | none | A Visio template file name (for example `basflo_u.vstx`; use `.vst` before Visio 2013). The drawing is created from it. See the note below. |
 | `borderwidth` | `double` | `1.0` | Margin in inches on each of the left and right sides of the drawing, on every page. |
 | `borderheight` | `double` | `1.0` | Margin in inches above and below the drawing, on every page. |
-| `connectormaster` | string | none | Name of the master to draw every connector from, for example `Line-curve connector`. Set it together with `connectorstencil`. Unreleased: added after NuGet 5.0.0 ([#301](https://github.com/saveenr/VisioAutomation/issues/301)). |
-| `connectorstencil` | string | none | Filename of the stencil that holds `connectormaster`, for example `connec_u.vss`. Setting only one of the two raises `ArgumentException`. Unreleased: added after NuGet 5.0.0. |
+| `connectormaster` | string | none | Name of the master to draw every connector from, for example `Line-curve connector`. Set it together with `connectorstencil`. Added in NuGet 5.1.0 ([#301](https://github.com/saveenr/VisioAutomation/issues/301)). |
+| `connectorstencil` | string | none | Filename of the stencil that holds `connectormaster`, for example `connec_u.vss`. Setting only one of the two raises `ArgumentException`. Added in NuGet 5.1.0. |
 
-Without `connectormaster` and `connectorstencil`, connectors use `Dynamic Connector` from `connec_u.vss`. When they are set, the loader stores them in the document's `Styling` property. Which connector master a connector gets, most specific first: the connector's own `master` and `stencil`; the document's `Styling` (these attributes); the `DirectedGraphStyling` passed to `DrawDirectedGraphDocument` or `Out-VisioApplication -DirectedGraphStyling`; the built-in default. So a document that names its connector master is drawn the same way even when the call passes `new DirectedGraphStyling()`. Unreleased: added after NuGet 5.0.0.
+Without `connectormaster` and `connectorstencil`, connectors use `Dynamic Connector` from `connec_u.vss`. When they are set, the loader stores them in the document's `Styling` property. Which connector master a connector gets, most specific first: the connector's own `master` and `stencil`; the document's `Styling` (these attributes); the `DirectedGraphStyling` passed to `DrawDirectedGraphDocument` or `Out-VisioApplication -DirectedGraphStyling`; the built-in default. So a document that names its connector master is drawn the same way even when the call passes `new DirectedGraphStyling()`. Added in NuGet 5.1.0.
 
 If you set only one of the two border attributes, the other keeps its default. The border is applied last, when each page is resized to fit its contents, so it decides the final margin around the drawing, unless a page sets its own border on its `<renderoptions>` element (see below).
 
@@ -167,12 +167,12 @@ A `<shape>` can contain any number of `<hyperlink>` children, in addition to the
 | `address` | yes | The address. |
 | `subaddress` | no | A location inside the address, for example a page name. |
 | `description` | no | Description text for the link. |
-| `extrainfo` | no | Extra text passed along when the address is resolved, for example image-map coordinates such as `x=10,y=20`. Visio accepts any text. Unreleased: added after NuGet 5.0.0 ([#303](https://github.com/saveenr/VisioAutomation/issues/303)). |
-| `frame` | no | The name of a frame to open the link in. It only has an effect when Visio is hosted as an active document inside a container application such as a browser, and Visio accepts any text (`_blank`, `_self`, `_top`, `_parent` and ordinary frame names are all stored as written). Unreleased: added after NuGet 5.0.0. |
-| `sortkey` | no | Controls the order of the links on the shape's shortcut menu: lower values come first, and links with equal keys keep their order. Use a number such as `1` or `10`; Visio also accepts other text but does not sort it meaningfully. Unreleased: added after NuGet 5.0.0. |
-| `newwindow` | no | `true` opens the link in a new window. Default `false`. Unreleased: added after NuGet 5.0.0. |
-| `default` | no | `true` makes this the shape's default link, the one Visio shows in bold on the shortcut menu. Default `false`. Unreleased: added after NuGet 5.0.0. |
-| `invisible` | no | `true` keeps the link off the shape's shortcut menu. Default `false`. Unreleased: added after NuGet 5.0.0. |
+| `extrainfo` | no | Extra text passed along when the address is resolved, for example image-map coordinates such as `x=10,y=20`. Visio accepts any text. Added in NuGet 5.1.0 ([#303](https://github.com/saveenr/VisioAutomation/issues/303)). |
+| `frame` | no | The name of a frame to open the link in. It only has an effect when Visio is hosted as an active document inside a container application such as a browser, and Visio accepts any text (`_blank`, `_self`, `_top`, `_parent` and ordinary frame names are all stored as written). Added in NuGet 5.1.0. |
+| `sortkey` | no | Controls the order of the links on the shape's shortcut menu: lower values come first, and links with equal keys keep their order. Use a number such as `1` or `10`; Visio also accepts other text but does not sort it meaningfully. Added in NuGet 5.1.0. |
+| `newwindow` | no | `true` opens the link in a new window. Default `false`. Added in NuGet 5.1.0. |
+| `default` | no | `true` makes this the shape's default link, the one Visio shows in bold on the shortcut menu. Default `false`. Added in NuGet 5.1.0. |
+| `invisible` | no | `true` keeps the link off the shape's shortcut menu. Default `false`. Added in NuGet 5.1.0. |
 
 `newwindow`, `default` and `invisible` must be `true` or `false` (any letter case); anything else, including `yes` and `1`, raises `ArgumentException` naming the attribute. An attribute you leave out keeps Visio's default, which is empty text for the text attributes and `false` for the three switches.
 
@@ -208,8 +208,8 @@ Each connector becomes one edge in the graph.
 | `color` | no | Web color (for example `#ff0000`). Defaults to black. An invalid value throws `FormatException`. |
 | `weight` | no | Line weight in points (the loader converts to inches). Defaults to `1`. |
 | `connectortype` | no | `Curved`, `Straight` or `RightAngle`, case-insensitive. Overrides the page's `connectortype` for this connector only. Added in NuGet 3.2.0 ([#225](https://github.com/saveenr/VisioAutomation/issues/225)). |
-| `master` | no | Name of the master to draw this connector from, for example `Dynamic connector` or `Line-curve connector`. Set it together with `stencil`. Without both, the connector uses the page-wide `Dynamic connector` master. Only applies when the page's `usedynamicconnectors` is `true`. Unreleased: added after NuGet 5.0.0 ([#299](https://github.com/saveenr/VisioAutomation/issues/299)). |
-| `stencil` | no | Filename of the stencil that holds `master`, for example `connec_u.vss`. Setting only one of `master` and `stencil` raises `ArgumentException` naming the connector. Unreleased: added after NuGet 5.0.0. |
+| `master` | no | Name of the master to draw this connector from, for example `Dynamic connector` or `Line-curve connector`. Set it together with `stencil`. Without both, the connector uses the page-wide `Dynamic connector` master. Only applies when the page's `usedynamicconnectors` is `true`. Added in NuGet 5.1.0 ([#299](https://github.com/saveenr/VisioAutomation/issues/299)). |
+| `stencil` | no | Filename of the stencil that holds `master`, for example `connec_u.vss`. Setting only one of `master` and `stencil` raises `ArgumentException` naming the connector. Added in NuGet 5.1.0. |
 
 A `<connector>` can also contain a `<cells>` element (see above) and `<customprop>` children, which work as they do on a `<shape>`. Cells set explicitly in `<cells>` win over the `color`, `weight` and arrow defaults, and custom properties on a connector are applied to the drawn connector. Both were added in NuGet 3.2.0 ([#225](https://github.com/saveenr/VisioAutomation/issues/225)).
 
